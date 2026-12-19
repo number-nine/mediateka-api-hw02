@@ -37,6 +37,7 @@ Schemas (extend these instead of writing parallel ones):
 - Body schemas use `z.strictObject` (unknown keys are a 400). Query schemas use `z.object`.
 - Imports use explicit `.ts` extensions.
 - Tests sit next to the code as `*.test.ts` (Vitest + supertest against `src/app.ts`).
+- Work on `main`: commit and push there. Create a branch only when asked.
 
 ## Checks
 
