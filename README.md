@@ -68,6 +68,16 @@ curl -b cookies.txt http://localhost:3000/auth/me
 curl -b cookies.txt http://localhost:3000/media
 ```
 
+Sort the list with `sort` (`createdAt` or `rating`) and `order` (`asc` or `desc`). Without them, the newest items come first:
+
+```sh
+curl -b cookies.txt "http://localhost:3000/media?sort=rating"
+curl -b cookies.txt "http://localhost:3000/media?sort=rating&order=asc"
+curl -b cookies.txt "http://localhost:3000/media?order=asc"
+```
+
+`sort=rating` shows the best-rated items first. `order=asc` shows the lowest rating first, or the oldest item first when there is no `sort`. Items without a rating come last. Quote the URL, because `&` has a special meaning in a shell. `sort` and `order` work together with `status`, `page` and `perPage`.
+
 When you are done, delete `cookies.txt`.
 
 ### Windows
@@ -91,6 +101,8 @@ The other requests do not change:
 ```powershell
 curl.exe -b cookies.txt http://localhost:3000/auth/me
 curl.exe -b cookies.txt http://localhost:3000/media
+curl.exe -b cookies.txt "http://localhost:3000/media?sort=rating"
+curl.exe -b cookies.txt "http://localhost:3000/media?sort=rating&order=asc"
 ```
 
 ## Scripts

@@ -28,8 +28,24 @@ export const updateMediaSchema = z
     when: (payload) => payload.issues.length === 0,
   });
 
+// Matches ignoring case. A repeated parameter uses its first value.
+function caseInsensitiveEnum<const T extends readonly [string, ...string[]]>(
+  values: T,
+) {
+  return z.preprocess((value) => {
+    const first: unknown = Array.isArray(value) ? value[0] : value;
+    if (typeof first !== "string") {
+      return first;
+    }
+    const lower = first.toLowerCase();
+    return values.find((v) => v.toLowerCase() === lower) ?? first;
+  }, z.enum(values));
+}
+
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  sort: caseInsensitiveEnum(["createdAt", "rating"]).optional(),
+  order: caseInsensitiveEnum(["asc", "desc"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });
