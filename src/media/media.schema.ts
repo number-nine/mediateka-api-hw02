@@ -44,6 +44,9 @@ function caseInsensitiveEnum<const T extends readonly [string, ...string[]]>(
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  type: caseInsensitiveEnum(
+    mediaTypeSchema.options as [MediaTypeValue, ...MediaTypeValue[]],
+  ).optional(),
   sort: caseInsensitiveEnum(["createdAt", "rating"]).optional(),
   order: caseInsensitiveEnum(["asc", "desc"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
@@ -54,6 +57,7 @@ export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;

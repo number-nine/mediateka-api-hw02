@@ -78,6 +78,13 @@ curl -b cookies.txt "http://localhost:3000/media?order=asc"
 
 `sort=rating` shows the best-rated items first. `order=asc` shows the lowest rating first, or the oldest item first when there is no `sort`. Items without a rating come last. Quote the URL, because `&` has a special meaning in a shell. `sort` and `order` work together with `status`, `page` and `perPage`.
 
+Show only one type with `type` (`book`, `movie`, `series` or `game`). The value can be in any letter case. An unknown or empty value gives 400. `type` works together with `status`, `sort`, `order`, `page` and `perPage`:
+
+```sh
+curl -b cookies.txt "http://localhost:3000/media?type=book"
+curl -b cookies.txt "http://localhost:3000/media?type=book&status=completed"
+```
+
 When you are done, delete `cookies.txt`.
 
 ### Windows
@@ -103,6 +110,7 @@ curl.exe -b cookies.txt http://localhost:3000/auth/me
 curl.exe -b cookies.txt http://localhost:3000/media
 curl.exe -b cookies.txt "http://localhost:3000/media?sort=rating"
 curl.exe -b cookies.txt "http://localhost:3000/media?sort=rating&order=asc"
+curl.exe -b cookies.txt "http://localhost:3000/media?type=book"
 ```
 
 ## Scripts

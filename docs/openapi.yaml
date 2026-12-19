@@ -119,7 +119,9 @@ paths:
         Only completed items have a rating. With another `status` filter,
         `sort=rating` gives the same result as the default order.
 
-        The `status` filter and `totalItems` apply before sorting.
+        The `status` and `type` filters and `totalItems` apply before sorting.
+        The filters combine: `type=book&status=completed` returns completed
+        books.
       security:
         - sessionCookie: []
       parameters:
@@ -128,12 +130,24 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. One type only. The listed values
+            are the canonical spelling. The server accepts any letter case,
+            for example `Book`. An unknown value, an empty value, or a value
+            with spaces around it gives 400. If you repeat the parameter, the
+            first value is used and the others are discarded.
+          schema:
+            type: string
+            enum: [book, movie, series, game]
         - name: sort
           in: query
           description: |
-            Field to sort by. Values are case-insensitive. An unknown or
-            empty value gives 400. If you repeat the parameter, the first
-            value is used.
+            Field to sort by. The listed values are the canonical spelling.
+            The server accepts any letter case, for example `Rating`. An
+            unknown or empty value gives 400. If you repeat the parameter,
+            the first value is used.
           schema:
             type: string
             enum: [createdAt, rating]
@@ -143,8 +157,9 @@ paths:
           description: |
             Sort direction. Default is `desc`: newest first, or the highest
             rating first. Without `sort`, it applies to creation time.
-            Values are case-insensitive. An unknown or empty value gives 400.
-            If you repeat the parameter, the first value is used.
+            The listed values are the canonical spelling. The server accepts
+            any letter case, for example `DESC`. An unknown or empty value
+            gives 400. If you repeat the parameter, the first value is used.
           schema:
             type: string
             enum: [asc, desc]
