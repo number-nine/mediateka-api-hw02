@@ -34,6 +34,12 @@ A developer learns the whole Mediateka API from one OpenAPI description and a Sw
 - API versions.
 - `/docs` described as an endpoint in the description.
 
+## Decisions made during the work
+
+- Swagger UI is served from the `swagger-ui-dist` package. Only `swagger-ui.css` and `swagger-ui-bundle.js` are public under `/docs`; other files of the package answer 404.
+- Register and login have separate request schemas: `RegisterRequest` (password at least 8 characters) and `LoginRequest` (any non-empty password).
+- Malformed JSON gives 400 even without a session, because the body is parsed before the session is checked. The description says so.
+
 ## Open questions
 
-- Which mechanism serves Swagger UI. A new package is a dependency and needs approval first.
+None.

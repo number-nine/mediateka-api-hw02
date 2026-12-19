@@ -43,6 +43,14 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+With the server running, open `http://localhost:3000/docs` for Swagger UI. The raw OpenAPI description is at `http://localhost:3000/docs/openapi.yaml`. Both are public: no login is needed.
+
+To try a request, log in with `POST /auth/login` on the page (the demo user works after `npm run db:reset`). The browser then sends the session cookie with the `/media` requests. In production the cookie is `Secure`, so "Try it out" works only over HTTPS there.
+
+The description lives in `docs/openapi.yaml`. When you change an endpoint, update it in the same change.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:
