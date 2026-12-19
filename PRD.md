@@ -11,6 +11,7 @@ Mediateka is a REST API (no frontend) for keeping a personal list of books, movi
 - **Accounts:** register with email and password, log in, log out, get the current user. Login is kept in an httpOnly `session` cookie.
 - **Media list:** create, read, update and delete media items. Each item has a title, a type, a status, an optional rating and a completion date.
 - **Browsing:** list own items newest first, filter by status, paginate.
+- **API documentation:** an OpenAPI description and a Swagger UI page.
 
 ## Business rules
 
@@ -19,7 +20,7 @@ Mediateka is a REST API (no frontend) for keeping a personal list of books, movi
 1. Email is unique and case-insensitive (stored lowercased).
 2. Password is at least 8 characters at registration.
 3. Login with a wrong password and login with an unknown email give the same error.
-4. A session lasts 7 days. Logout ends the current session.
+4. A session lasts 7 days. Logout ends the current session. Logout is idempotent: it always returns 204, with or without a valid session.
 
 ### Privacy
 
@@ -42,6 +43,15 @@ Mediateka is a REST API (no frontend) for keeping a personal list of books, movi
 
 16. Items are sorted newest first (by creation time).
 17. Page size is 1–100, default 20. Pages start at 1.
+
+### API documentation
+
+18. The description lives in `docs/openapi.yaml`. Swagger UI is served at `GET /docs` and the raw file at `GET /docs/openapi.yaml`. Both are public: no login is needed.
+19. Swagger UI allows "Try it out". The description declares the `session` cookie as the security scheme.
+20. The description is written in English only: summaries, descriptions and examples.
+21. Every endpoint lists all status codes it can return. Errors use shared `Error` and `ValidationError` schemas, with examples for common cases (rating on a non-completed item, another user's item, duplicate email).
+22. The description states the current behavior of the open questions below (rating cannot be cleared, completion date is the latest one) in the `description` of the `rating` and `completedAt` fields.
+23. Out of scope: describing planned features (sort by rating, filter by type), automatic checks that the description matches the code, API versions, and describing `/docs` itself as an endpoint.
 
 ## Open questions
 
