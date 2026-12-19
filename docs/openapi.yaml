@@ -108,7 +108,18 @@ paths:
     get:
       tags: [Media]
       summary: List own media items
-      description: Items are sorted newest first (by creation time).
+      description: |
+        By default, items are sorted newest first (by creation time).
+        Use `sort` and `order` to change this.
+
+        With `sort=rating`, items without a rating come last, for both orders.
+        They are sorted newest first. Items with the same rating are also
+        sorted newest first, whatever the `order`.
+
+        Only completed items have a rating. With another `status` filter,
+        `sort=rating` gives the same result as the default order.
+
+        The `status` filter and `totalItems` apply before sorting.
       security:
         - sessionCookie: []
       parameters:
@@ -117,6 +128,27 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Field to sort by. Values are case-insensitive. An unknown or
+            empty value gives 400. If you repeat the parameter, the first
+            value is used.
+          schema:
+            type: string
+            enum: [createdAt, rating]
+            default: createdAt
+        - name: order
+          in: query
+          description: |
+            Sort direction. Default is `desc`: newest first, or the highest
+            rating first. Without `sort`, it applies to creation time.
+            Values are case-insensitive. An unknown or empty value gives 400.
+            If you repeat the parameter, the first value is used.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           description: Page number. Pages start at 1.
