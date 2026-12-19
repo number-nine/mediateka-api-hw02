@@ -10,7 +10,7 @@ Mediateka is a REST API (no frontend) for keeping a personal list of books, movi
 
 - **Accounts:** register with email and password, log in, log out, get the current user. Login is kept in an httpOnly `session` cookie.
 - **Media list:** create, read, update and delete media items. Each item has a title, a type, a status, an optional rating and a completion date.
-- **Browsing:** list own items newest first by default, filter by status, sort by creation time or rating, paginate.
+- **Browsing:** list own items newest first by default, filter by status and type, sort by creation time or rating, paginate.
 - **API documentation:** an OpenAPI description and a Swagger UI page.
 
 ## Business rules
@@ -48,14 +48,17 @@ Mediateka is a REST API (no frontend) for keeping a personal list of books, movi
 20. `order` without `sort` applies to creation time: `order=asc` gives the oldest items first.
 21. Sorting works together with the `status` filter and pagination. The filter and `totalItems` apply before sorting. With a `status` other than `completed`, `sort=rating` gives the same result as the default order, because only completed items have a rating.
 
+22. The optional `type` parameter is one of `book`, `movie`, `series`, `game`. It takes one type only. Values are case-insensitive. An unknown value, an empty value, or a value with spaces around it is a 400. If a parameter is repeated, the first value is used and the others are discarded.
+23. `type` works together with `status`, `sort`, `order` and pagination, and the filters combine (AND). `totalItems` and `totalPages` count items after both filters, before pagination.
+
 ### API documentation
 
-22. The description lives in `docs/openapi.yaml`. Swagger UI is served at `GET /docs` and the raw file at `GET /docs/openapi.yaml`. Both are public: no login is needed.
-23. Swagger UI allows "Try it out". The description declares the `session` cookie as the security scheme.
-24. The description is written in English only: summaries, descriptions and examples.
-25. Every endpoint lists all status codes it can return. Errors use shared `Error` and `ValidationError` schemas, with examples for common cases (rating on a non-completed item, another user's item, duplicate email).
-26. The description states the current behavior of the open questions below (rating cannot be cleared, completion date is the latest one) in the `description` of the `rating` and `completedAt` fields.
-27. Out of scope: describing planned features (filter by type), automatic checks that the description matches the code, API versions, and describing `/docs` itself as an endpoint.
+24. The description lives in `docs/openapi.yaml`. Swagger UI is served at `GET /docs` and the raw file at `GET /docs/openapi.yaml`. Both are public: no login is needed.
+25. Swagger UI allows "Try it out". The description declares the `session` cookie as the security scheme.
+26. The description is written in English only: summaries, descriptions and examples.
+27. Every endpoint lists all status codes it can return. Errors use shared `Error` and `ValidationError` schemas, with examples for common cases (rating on a non-completed item, another user's item, duplicate email).
+28. The description states the current behavior of the open questions below (rating cannot be cleared, completion date is the latest one) in the `description` of the `rating` and `completedAt` fields.
+29. Out of scope: describing planned features, automatic checks that the description matches the code, API versions, and describing `/docs` itself as an endpoint.
 
 ## Open questions
 
